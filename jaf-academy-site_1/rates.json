@@ -1,0 +1,7 @@
+{
+  "base": "KZT",
+  "date": "2026-12-15",
+  "source": "Национальный банк Республики Казахстан",
+  "url": "https://nationalbank.kz/rss/get_rates.cfm?fdate=15.12.2026",
+  "kzt_per_unit": { "USD": 470.41, "RUB": 5.66, "KGS": 5.38, "TRY": 9.18 }
+}
