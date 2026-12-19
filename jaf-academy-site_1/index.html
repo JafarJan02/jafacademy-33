@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JAF Academy</title>
-<meta name="claude:search" content="Сайт авторских пособий JAF Academy для самостоятельного изучения английского и турецкого языков, уровни A0–B2. При прокрутке объёмный учебник открывается, тема раскладывается на слои, правило собирается в формулу, а затем пролетают все пособия. Кнопка «Посмотреть внутри» открывает примеры страниц учебника, рабочей тетради и книги для чтения с озвучкой. Ниже рабочая тетрадь с ответами, круговой переключатель-компас для выбора языка и уровня, карточки уровней с тремя книгами и ценами, комплект, автор и частые вопросы. Сверху тёмная полоса со скидкой 41% на комплекты. Светло-голубой фон, белые карточки и синие обложки книг, как у лендинга со scroll-анимацией. Кнопка «Войти» в шапке открывает демо личного кабинета: вход по коду из письма, купленные книги с кнопками скачивания, покупки и профиль.">
+<title>JAF Academy, вариант 3</title>
+<meta name="claude:search" content="Сайт авторских пособий JAF Academy для самостоятельного изучения английского и турецкого языков, уровни A0–B2. При прокрутке объёмный учебник открывается, тема раскладывается на слои, правило собирается в формулу, а затем пролетают все пособия. Кнопка «Посмотреть внутри» открывает примеры страниц учебника, рабочей тетради и книги для чтения с озвучкой. Ниже рабочая тетрадь с ответами, круговой переключатель-компас для выбора языка и уровня, карточки уровней с тремя книгами и ценами, комплект, автор и частые вопросы. Сверху тёмная полоса со скидкой 41% на комплекты. Светло-голубой фон, белые карточки и синие обложки книг, как у лендинга со scroll-анимацией. Оплата через lava.top: окно покупки ведёт на страницу продукта lava.top, ссылки и цены в долларах задаются в объекте LAVA. Демо личного кабинета на сайте выключено (ACC.enabled=false), его код сохранён на будущее.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
@@ -77,9 +77,10 @@ p{margin:0}a{color:inherit}img{max-width:100%}[hidden]{display:none!important}
 .acc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:0;background:#fff;box-shadow:var(--sh2);color:var(--ink);font:600 14px var(--f);cursor:pointer;white-space:nowrap;flex:none}
 .acc-btn .av{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--f)}
 @media(max-width:480px){.menu-btn{width:44px;padding:0}.menu-btn .mb-t{display:none}.acc-btn{width:44px;padding:0}.acc-btn .ab-t{display:none}}
-@media(max-width:400px){.top-row{gap:6px}.logo{gap:8px;font-size:15px}.logo small{font-size:11px}.logo svg{width:32px;height:32px}.cur select{padding:0 24px 0 10px}.cur svg{right:8px}.menu-btn{flex:none}}
-@media(max-width:380px){.top .logo small{display:none}.top .logo{font-size:14px}}
-@media(max-width:365px){.top .logo svg{display:none}}
+/* Ужатая шапка на узких телефонах нужна, только когда видна кнопка «Войти» */
+@media(max-width:400px){.top-row:has(#acc-btn:not([hidden])){gap:6px}.top-row:has(#acc-btn:not([hidden])) .logo{gap:8px;font-size:15px}.top-row:has(#acc-btn:not([hidden])) .logo small{font-size:11px}.top-row:has(#acc-btn:not([hidden])) .logo svg{width:32px;height:32px}.top-row:has(#acc-btn:not([hidden])) .cur select{padding:0 24px 0 10px}.top-row:has(#acc-btn:not([hidden])) .cur svg{right:8px}.menu-btn{flex:none}}
+@media(max-width:380px){.top-row:has(#acc-btn:not([hidden])) .logo small{display:none}.top-row:has(#acc-btn:not([hidden])) .logo{font-size:14px}}
+@media(max-width:365px){.top-row:has(#acc-btn:not([hidden])) .logo svg{display:none}}
 </style>
 <header class="top" id="top">
   <div class="top-row">
@@ -91,7 +92,7 @@ p{margin:0}a{color:inherit}img{max-width:100%}[hidden]{display:none!important}
       <a href="#story">Как устроено</a><a href="#workbook">Тетрадь</a><a href="#levels">Уровни</a><a href="#author">Автор</a><a href="#faq">Вопросы</a>
     </nav>
     <label class="cur"><select id="cur-sel" aria-label="Валюта цен"><option value="KZT">₸ KZT</option><option value="RUB">₽ RUB</option><option value="KGS">сом KGS</option><option value="TRY">₺ TRY</option><option value="USD">$ USD</option></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
-    <button class="acc-btn" id="acc-btn" aria-label="Войти в личный кабинет"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 19c1-4 4-5.5 7-5.5s6 1.5 7 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ab-t">Войти</span></button>
+    <button class="acc-btn" id="acc-btn" aria-label="Войти в личный кабинет" hidden><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 19c1-4 4-5.5 7-5.5s6 1.5 7 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ab-t">Войти</span></button>
     <button class="menu-btn" id="menu-btn" aria-label="Меню" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="mb-t">Меню</span></button>
   </div>
 </header>
@@ -486,11 +487,11 @@ p{margin:0}a{color:inherit}img{max-width:100%}[hidden]{display:none!important}
 </style>
 <section class="band" id="how">
   <div class="wrap">
-    <div class="sec-h"><h2>Как получить <span class="g">пособия</span></h2><p>После оплаты пособия сразу появляются в личном кабинете.</p></div>
+    <div class="sec-h"><h2>Как получить <span class="g">пособия</span></h2><p>Доступ к пособиям открывается сразу после оплаты.</p></div>
     <div class="steps">
       <div class="card"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 6c-2-1.5-5-2-8-1.5v12c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-12c-3-.5-6 0-8 1.5Zm0 0v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Выберите уровень</h3><p>Один уровень целиком или все четыре уровня языка по специальной цене.</p></div>
-      <div class="card"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16v11H3zM3 10h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Оплатите заказ</h3><p>Укажите e-mail и оплатите картой прямо на сайте.</p></div>
-      <div class="card"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="m4 11.5 4.5 4.5L18 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Скачайте PDF и аудио</h3><p>Сразу после оплаты откроется личный кабинет с PDF и аудио. Войти в него можно в любой момент по e-mail.</p></div>
+      <div class="card"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16v11H3zM3 10h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Оплатите заказ</h3><p>Оплата картой на защищённой странице сервиса lava.top.</p></div>
+      <div class="card"><span class="ico"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="m4 11.5 4.5 4.5L18 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Скачайте PDF и аудио</h3><p>Сразу после оплаты lava.top откроет доступ к PDF и аудио и пришлёт письмо с доступом.</p></div>
     </div>
   </div>
 </section>
@@ -519,8 +520,8 @@ p{margin:0}a{color:inherit}img{max-width:100%}[hidden]{display:none!important}
       </div>
     </div>
     <div class="faq">
-      <details><summary>Как получить пособие?</summary><p>Сразу после оплаты откроется личный кабинет с PDF и аудио. Входить в него можно в любой момент по e-mail и коду из письма, без пароля.</p></details>
-      <details><summary>Что такое личный кабинет?</summary><p>Здесь хранятся все купленные пособия: их можно скачивать в любое время, а новые издания книг появляются сами. Аккаунт создаётся при первой покупке, отдельно регистрироваться не нужно.</p></details>
+      <details><summary>Как получить пособие?</summary><p>Сразу после оплаты lava.top откроет доступ к PDF и аудио и пришлёт письмо с доступом на e-mail, который вы укажете при оплате.</p></details>
+      <details><summary>Как проходит оплата?</summary><p>Через платёжный сервис lava.top: кнопка «Перейти к оплате» открывает его защищённую страницу. Оплата проходит в долларах, а банк списывает сумму в валюте вашей карты по своему курсу.</p></details>
       <details><summary>Можно ли заниматься самостоятельно?</summary><p>Да. В пособиях есть объяснения, примеры, упражнения и ответы.</p></details>
       <details><summary>С какого уровня начать?</summary><p>Выберите уровень, соответствующий вашим знаниям.</p></details>
       <details><summary>Чем отличаются три книги?</summary><p>Учебник объясняет материал, рабочая тетрадь содержит упражнения, а книга для чтения — тексты с аудио для практики чтения.</p></details>
@@ -556,7 +557,7 @@ p{margin:0}a{color:inherit}img{max-width:100%}[hidden]{display:none!important}
   <div class="foot-in">
     <div class="foot-g">
       <div><a class="logo" href="#story"><svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0B0D12"/><path d="M19.5 9v11.5a5 5 0 0 1-5 5h-3.5" fill="none" stroke="#1E88FF" stroke-width="3.4" stroke-linecap="round"/><circle cx="25" cy="9.6" r="2.5" fill="#C3DCFF"/></svg><span>JAF Academy<small>Авторские пособия</small></span></a><p class="mut" style="margin-top:14px;max-width:40ch">Авторские пособия для самостоятельного изучения иностранных языков.</p></div>
-      <div><h3>Разделы</h3><ul><li><button class="lnk" data-acc>Личный кабинет</button></li><li><a href="#story">Как устроены пособия</a></li><li><a href="#workbook">Рабочая тетрадь</a></li><li><a href="#levels">Уровни и цены</a></li><li><a href="#author">Автор</a></li><li><a href="#faq">Частые вопросы</a></li></ul></div>
+      <div><h3>Разделы</h3><ul><li><a href="#story">Как устроены пособия</a></li><li><a href="#workbook">Рабочая тетрадь</a></li><li><a href="#levels">Уровни и цены</a></li><li><a href="#author">Автор</a></li><li><a href="#faq">Частые вопросы</a></li></ul></div>
       <div><h3>Документы</h3><ul><li><button class="lnk" data-doc="offer">Публичная оферта</button></li><li><button class="lnk" data-doc="privacy">Политика конфиденциальности</button></li><li><button class="lnk" data-doc="consent">Согласие на обработку данных</button></li><li><button class="lnk" data-doc="refund">Оплата и возврат</button></li></ul></div>
     </div>
     <div class="foot-b">© 2026 JAF Academy</div>
@@ -594,7 +595,8 @@ p{margin:0}a{color:inherit}img{max-width:100%}[hidden]{display:none!important}
 </nav>
 
 <style>
-/* Оплата картой: e-mail для чека и входа в личный кабинет */
+/* Оплата через lava.top; поле e-mail осталось в стилях на будущее (свой кабинет) */
+.paybox .usd{font-weight:700;color:var(--ink)}
 .paybox .em{font-size:14px;color:var(--ink2)}
 .paybox input[type=email]{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:16px var(--f);color:var(--ink);background:#fff}
 .paybox input[type=email]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,136,255,.18)}
@@ -605,18 +607,17 @@ p{margin:0}a{color:inherit}img{max-width:100%}[hidden]{display:none!important}
     <h2 id="buy-t" style="font-size:28px;padding-right:44px">Оформление покупки</h2>
     <div class="bi" id="buy-item"></div>
     <div class="paybox">
-      <p style="font-weight:700">Оплата картой</p>
-      <label class="em" for="buy-email">E-mail для чека и входа в личный кабинет</label>
-      <input type="email" id="buy-email" autocomplete="email" inputmode="email" placeholder="name@mail.com">
+      <p style="font-weight:700">Оплата через lava.top</p>
       <ol class="paysteps">
-        <li>Оплатите картой Visa или Mastercard на защищённой странице оплаты.</li>
-        <li>Сразу после оплаты откроется личный кабинет с PDF и аудио.</li>
-        <li>Входить в кабинет можно в любой момент по e-mail, без пароля: пришлём код.</li>
+        <li>Откроется защищённая страница оплаты lava.top. Там укажите <span style="white-space:nowrap">e-mail</span> и оплатите картой.</li>
+        <li>Сразу после оплаты lava.top откроет доступ к PDF и аудио и пришлёт письмо.</li>
+        <li>Оплата проходит в долларах, банк спишет сумму в валюте вашей карты по своему курсу.</li>
       </ol>
+      <p class="usd" id="buy-usd" hidden></p>
     </div>
     <label class="cb"><input type="checkbox" id="buy-agree"><span>Принимаю условия <button data-doc="offer">оферты</button>, <button data-doc="privacy">политики конфиденциальности</button> и даю <button data-doc="consent">согласие на обработку данных</button></span></label>
     <p class="err" id="buy-err" hidden></p>
-    <button class="btn b full" id="buy-pay" disabled>Оплата картой скоро</button>
+    <button class="btn b full" id="buy-pay" disabled>Оплата скоро</button>
     <p class="note" id="buy-off"></p>
   </div>
 </div>
@@ -837,7 +838,10 @@ const MODN={'en-a1':20,'en-a2':20,'en-b1':15,'en-b2':15,'tr-a1':17,'tr-a2':12,'t
 const TXN={'en-a1':20,'en-a2':20,'en-b1':15,'en-b2':15,'tr-a1':15,'tr-a2':15,'tr-b1':15,'tr-b2':15};
 const PAGES={'en-a1':[165,67,46],'en-a2':[229,177,45],'en-b1':[148,82,39],'en-b2':[247,106,41],'tr-a1':[214,127,34],'tr-a2':[215,144,40],'tr-b1':[218,142,41],'tr-b2':[192,123,41]};
 const OFFER={old:4199,price:2490},BUNDLE={old:16796,price:5890};
-const PAY={url:''}; /* адрес страницы оплаты на сервере сайта; пока пусто — оплата картой не подключена, кнопка неактивна */
+/* Оплата через lava.top. links: ссылка на страницу продукта для каждого уровня и комплекта; пустая ссылка — кнопка неактивна.
+   usd: цена в долларах, которую списывает lava.top (0 — не показывать). */
+const LAVA={usd:{level:0,all:0},links:{'en-a1':'','en-a2':'','en-b1':'','en-b2':'','en-all':'','tr-a1':'','tr-a2':'','tr-b1':'','tr-b2':'','tr-all':''}};
+const usdTxt=n=>n.toFixed(2).replace('.',',')+' $';
 const TASKS={
  a1:[{q:'I ___ from Kazakhstan.',o:['am','is','are'],a:0,why:'С I всегда am.'},{q:'She ___ two brothers.',o:['have','has','haves'],a:1,why:'have после he, she, it — has.'},{q:'There ___ some milk in the fridge.',o:['are','is','be'],a:1,why:'milk неисчисляемое, поэтому is.'}],
  a2:[{q:'Yesterday we ___ to the cinema.',o:['go','went','gone'],a:1,why:'Past Simple от go — went.'},{q:'This book is ___ than that one.',o:['more interesting','interestinger','most interesting'],a:0,why:'Длинные прилагательные: more + прилагательное.'},{q:'I ___ never been to London.',o:['has','have','am'],a:1,why:'Present Perfect с I: have been.'}],
@@ -850,7 +854,7 @@ const gName=g=>{const[l,v]=g.split('-');return `${lg(l).cv} ${lv(v).code}`};
 const orderCode=g=>{const[l,v]=g.split('-');return `${l.toUpperCase()}-${lv(v).code.replace('–','')}`};
 
 /* ===== Сцена истории ===== */
-const story=$('#story'),stage=$('#stage'),world=$('#world'),cam=$('#cam'),bkM=$('#bkM'),lid=$('#lid'),deco=$('#deco'),sring=$('#sring'),snext=$('#snext');
+const story=$('#story'),stage=$('#stage'),world=$('#world'),cam=$('#cam'),bkM=$('#bkM'),lid=$('#lid'),lidF=$('#lid>.lf'),lidB=$('#lid>.lb'),deco=$('#deco'),sring=$('#sring'),snext=$('#snext');
 const lys=$$('#lys .ly'),caps=$$('.cap');
 const CB={sb:'#1E88FF',wb:'#DDEBFF',ss:'#0B0D12'};
 const closedBook=(type,code)=>`<div class="bk" style="--cb:${CB[type]}"><i class="f back"></i><i class="f spine"></i><i class="f er"></i><i class="f et"></i><i class="f eb"></i><div class="lid"><div class="lf">${cover(type,'en',code)}</div></div></div>`;
@@ -913,7 +917,10 @@ function frame(p){
  const rx=v('rx'),ry=v('ry'),rz=v('rz');
  cam.style.transform=`translate3d(${v('ox')}px,${v('oy')}px,0) scale(${v('s')}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) translate3d(${v('tx')}px,0,${v('tz')}px)`;
  cam.style.setProperty('--rx',rx);cam.style.setProperty('--ry',ry);cam.style.setProperty('--rz',rz);
- bkM.style.transform=`translateX(${v('bx')}px)`;lid.style.transform=`translateZ(1px) rotateY(${v('lid')}deg)`;
+ const la=v('lid');bkM.style.transform=`translateX(${v('bx')}px)`;lid.style.transform=`translateZ(1px) rotateY(${la}deg)`;
+ /* Safari на iPhone не всегда прячет оборотную сторону (backface-visibility), и лицо обложки просвечивало зеркально поверх левой страницы.
+    Поэтому видимую сторону обложки выбираем сами: по углу обложки вместе с поворотом камеры. */
+ const lback=la+ry<-90;if(lid._b!==lback){lid._b=lback;lidF.style.visibility=lback?'hidden':'visible';lidB.style.visibility=lback?'visible':'hidden'}
  const lk=v('lk'),lo=v('lo');lys.forEach((el,i)=>{el.style.transform=`translateZ(${3+i*(3+lk*80)}px)`;el.style.opacity=lo});
  const sk=v('sk');sdL.style.visibility=sdR.style.visibility=sk>0?'visible':'hidden';
  sdL.style.transform=`translateX(${lerp(-1300,-372,sk)}px) translateZ(-175px) rotateY(${lerp(70,v('sa'),sk)}deg)`;
@@ -1038,14 +1045,15 @@ let lastFocus=null,buyItem=null;
 function openModal(id){lastFocus=document.activeElement;$$('.modal').forEach(m=>m.hidden=true);$(id).hidden=false;document.body.classList.add('lock');$(id).querySelector('.x').focus()}
 function closeModals(){stopSpeech();$$('.modal').forEach(m=>m.hidden=true);document.body.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function openBuy(it){buyItem=it;$('#buy-item').innerHTML=`<div>${it.cv}</div><div><b>${esc(it.title)}</b>${PZ(it.o)}</div>`;paintPrices($('#buy-item'));
- const on=!!PAY.url,b=$('#buy-pay');b.disabled=!on;b.textContent=on?`Оплатить ${kzt(it.o.price)}`:'Оплата картой скоро';
- $('#buy-off').textContent=on?'Сумма списывается в тенге.':'Оплата картой подключается. Пока купить пособия на сайте нельзя.';
+ const url=LAVA.links[it.key]||'',usd=LAVA.usd[it.key.endsWith('-all')?'all':'level'],b=$('#buy-pay');
+ b.disabled=!url;b.textContent=url?'Перейти к оплате':'Оплата скоро';
+ $('#buy-usd').hidden=!usd;$('#buy-usd').textContent=usd?`К оплате на lava.top: ${usdTxt(usd)}`:'';
+ $('#buy-off').textContent=url?'Цены на сайте в других валютах примерные: списывается сумма в долларах.':'Оплата подключается. Пока купить пособия на сайте нельзя.';
  $('#buy-err').hidden=true;openModal('#buy')}
 const DOCS={offer:'Публичная оферта',privacy:'Политика конфиденциальности',consent:'Согласие на обработку персональных данных',refund:'Оплата и возврат'};
-$('#buy-pay').addEventListener('click',()=>{const er=$('#buy-err'),em=$('#buy-email');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){er.textContent='Укажите e-mail: на него придут чек и код для входа в кабинет.';er.hidden=false;em.focus();return}
+$('#buy-pay').addEventListener('click',()=>{const er=$('#buy-err'),url=buyItem&&LAVA.links[buyItem.key];
  if(!$('#buy-agree').checked){er.textContent='Нужно принять условия оферты и дать согласие на обработку данных.';er.hidden=false;return}
- er.hidden=true;if(PAY.url)location.href=PAY.url; /* на рабочем сервере здесь создаётся заказ и открывается страница оплаты */});
+ er.hidden=true;if(url)location.href=url; /* страница продукта на lava.top: там e-mail, оплата и доступ к файлам */});
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-inside],[data-inl],[data-intab],[data-buy],[data-buyb],[data-lvl],[data-bdl],[data-qlv],[data-doc],[data-close],[data-next],[data-ch],#menu-btn,.tnav a,.modal');if(!t)return;const d=t.dataset;
@@ -1053,8 +1061,8 @@ document.addEventListener('click',e=>{
  if(d.inside){openInside(d.inside,d.tab)}
  else if(d.inl){inL=d.inl;renderInside()}
  else if(d.intab){inT=d.intab;renderInside()}
- else if(d.buy){const g=d.buy;openBuy({title:`${gName(g)}: учебник, рабочая тетрадь и книга для чтения (3 PDF)`,o:OFFER,code:orderCode(g),cv:cover('sb',g.split('-')[0],lv(g.split('-')[1]).code)})}
- else if(d.buyb){const l=d.buyb;openBuy({title:`Все четыре уровня ${lg(l).cv}: 12 PDF`,o:BUNDLE,code:`${l.toUpperCase()}-ALL`,cv:cover('sb',l,'B2')})}
+ else if(d.buy){const g=d.buy;openBuy({title:`${gName(g)}: учебник, рабочая тетрадь и книга для чтения (3 PDF)`,o:OFFER,key:g,code:orderCode(g),cv:cover('sb',g.split('-')[0],lv(g.split('-')[1]).code)})}
+ else if(d.buyb){const l=d.buyb;openBuy({title:`Все четыре уровня ${lg(l).cv}: 12 PDF`,o:BUNDLE,key:`${l}-all`,code:`${l.toUpperCase()}-ALL`,cv:cover('sb',l,'B2')})}
  else if(d.bdl){bdL=d.bdl;renderBundle()}
  else if(d.qlv){qLv=d.qlv;renderQuiz()}
  else if(d.doc){e.preventDefault();$('#doc-t').textContent=DOCS[d.doc];openModal('#doc')}
@@ -1229,7 +1237,7 @@ $('#in-body').addEventListener('click',e=>{const t=e.target;
 
 /* ===== Личный кабинет. Сейчас демо: данные-примеры, вход хранится только в этом браузере.
    На сервере: аккаунт создаётся при оплате, вход по одноразовому коду из письма, книги и покупки берутся из базы. ===== */
-const ACC={demo:true,on:false,email:'',name:'',news:false,tab:'books'};
+const ACC={enabled:false,demo:true,on:false,email:'',name:'',news:false,tab:'books'}; /* enabled:true — показать кнопку «Войти» */
 const DEMO_ORDERS=[{n:'JAF-10482',d:'12.11.2026',g:'en-a2',sum:2490},{n:'JAF-10617',d:'02.12.2026',g:'tr-a1',sum:2490}];
 const DEMO_UPD={'en-a2':{f:1,d:'10.12.2026'}}; /* новое издание рабочей тетради English A2 */
 const USER_SVG='<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 19c1-4 4-5.5 7-5.5s6 1.5 7 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',DL_SVG='<svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v11m-4.5-4.5L11 14l4.5-4.5M4 18h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1240,7 +1248,7 @@ function accHead(){const b=$('#acc-btn');
  if(ACC.on){const ch=(ACC.name||ACC.email||'?').trim().charAt(0).toUpperCase();b.innerHTML=`<span class="av" aria-hidden="true">${esc(ch)}</span><span class="ab-t">Кабинет</span>`;b.setAttribute('aria-label','Личный кабинет')}
  else{b.innerHTML=USER_SVG+'<span class="ab-t">Войти</span>';b.setAttribute('aria-label','Войти в личный кабинет')}}
 function accLogin(){$('#acc-demo1').hidden=!ACC.demo;$('#acc-f1').hidden=false;$('#acc-f2').hidden=true;$('#acc-e1').hidden=true;$('#acc-e2').hidden=true;$('#acc-code').value='';
- if(!$('#acc-email').value)$('#acc-email').value=$('#buy-email').value||'';openModal('#acc-in')}
+ openModal('#acc-in')}
 function accOpen(tab){if(!ACC.on){accLogin();return}if(tab)ACC.tab=tab;accRender();openModal('#acc');$('#acc .vsheet').scrollTop=0}
 const accNext=g=>{const[l,v]=g.split('-'),n=LEVELS[LEVELS.findIndex(x=>x.id===v)+1];return n?`${l}-${n.id}`:null};
 const accFiles=g=>{const p=PAGES[g],l=g.split('-')[0],u=DEMO_UPD[g];return [
@@ -1277,6 +1285,8 @@ function accRender(){
 function accCountdown(){let s=60;const b=$('#acc-resend');clearInterval(accTimer);b.disabled=true;
  const tick=()=>{if(s<=0){clearInterval(accTimer);b.disabled=false;b.textContent='Отправить код ещё раз';return}b.textContent=`Отправить ещё раз через ${s} с`;s--};tick();accTimer=setInterval(tick,1000)}
 function accInit(){
+ if(!ACC.enabled){$('#acc-btn').hidden=true;return}
+ $('#acc-btn').hidden=false;
  try{const v=JSON.parse(localStorage.getItem('jaf_acc_demo')||'null');if(v&&v.on&&v.email)Object.assign(ACC,{on:true,email:String(v.email),name:String(v.name||''),news:!!v.news})}catch(e){}
  accHead();
  $('#acc-f1').addEventListener('submit',e=>{e.preventDefault();const v=$('#acc-email').value.trim(),er=$('#acc-e1');
